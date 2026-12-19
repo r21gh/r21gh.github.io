@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Reza Ghanbari | Systems Security Researcher, TU Delft</title>
+  <meta name="description" content="Reza Ghanbari is a PhD researcher at TU Delft and a Lead Software Engineer working on systems security, operating systems, eBPF, and cloud-native infrastructure.">
+  <meta name="author" content="Reza Ghanbari">
+  <meta name="keywords" content="Reza Ghanbari, TU Delft, Delft University of Technology, PhD, systems security, operating systems, Linux kernel, eBPF, malware detection, implant detection, Kubernetes, cloud-native security, Go, Python">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://r21gh.github.io/">
+  <meta name="theme-color" content="#0f1b2d">
+
+  <meta property="og:type" content="profile">
+  <meta property="og:site_name" content="Reza Ghanbari">
+  <meta property="og:url" content="https://r21gh.github.io/">
+  <meta property="og:title" content="Reza Ghanbari | Systems Security Researcher, TU Delft">
+  <meta property="og:description" content="PhD researcher at TU Delft and Lead Software Engineer. Systems security, operating systems, eBPF, and cloud-native infrastructure.">
+  <meta property="og:image" content="https://r21gh.github.io/assets/reza-ghanbari.jpg">
+  <meta property="og:image:width" content="460">
+  <meta property="og:image:height" content="460">
+  <meta property="og:image:alt" content="Portrait of Reza Ghanbari">
+  <meta property="profile:first_name" content="Reza">
+  <meta property="profile:last_name" content="Ghanbari">
+
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Reza Ghanbari | Systems Security Researcher, TU Delft">
+  <meta name="twitter:description" content="PhD researcher at TU Delft and Lead Software Engineer working on systems security, operating systems, and cloud-native infrastructure.">
+  <meta name="twitter:image" content="https://r21gh.github.io/assets/reza-ghanbari.jpg">
+
+  <link rel="icon" type="image/png" href="/assets/favicon.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="preload" as="image" href="/assets/reza-ghanbari.jpg">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    "url": "https://r21gh.github.io/",
+    "mainEntity": {
+      "@type": "Person",
+      "@id": "https://r21gh.github.io/#person",
+      "name": "Reza Ghanbari",
+      "givenName": "Reza",
+      "familyName": "Ghanbari",
+      "url": "https://r21gh.github.io/",
+      "image": "https://r21gh.github.io/assets/reza-ghanbari.jpg",
+      "jobTitle": ["PhD Researcher", "Lead Software Engineer"],
+      "affiliation": {
+        "@type": "CollegeOrUniversity",
+        "name": "Delft University of Technology",
+        "alternateName": "TU Delft",
+        "url": "https://www.tudelft.nl/en/"
+      },
+      "knowsAbout": [
+        "Systems security",
+        "Operating systems",
+        "Linux kernel",
+        "eBPF",
+        "Malware and implant detection",
+        "Runtime security",
+        "Kubernetes",
+        "Cloud-native infrastructure",
+        "Distributed systems",
+        "Go",
+        "Python"
+      ],
+      "sameAs": [
+        "https://github.com/r21gh"
+      ]
+    }
+  }
+  </script>
+
+  <style>
+    :root {
+      --ink: #14181f;
+      --body: #3a414d;
+      --muted: #6b7380;
+      --line: #e4e7ec;
+      --paper: #ffffff;
+      --wash: #f6f7f9;
+      --navy: #0f1b2d;
+      --accent: #2747c7;
+      --accent-soft: #eef1fc;
+      --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+      --max: 1040px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --ink: #eef0f4; --body: #c3c8d1; --muted: #8b93a1; --line: #232a36;
+        --paper: #0c1118; --wash: #111823; --navy: #070b11;
+        --accent: #8ea6ff; --accent-soft: #151d33;
+      }
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--body);
+      font-family: var(--sans);
+      font-size: 17px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; text-underline-offset: 3px; }
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 28px; }
+    .skip { position: absolute; left: -9999px; }
+    .skip:focus { left: 16px; top: 16px; background: var(--paper); padding: 8px 12px; z-index: 10; }
+
+    /* Header */
+    header.top {
+      position: sticky; top: 0; z-index: 5;
+      background: color-mix(in srgb, var(--navy) 92%, transparent);
+      backdrop-filter: saturate(140%) blur(8px);
+      -webkit-backdrop-filter: saturate(140%) blur(8px);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    header.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+    .brand { font-family: var(--mono); font-size: 14px; color: #ffffff; letter-spacing: 0.02em; }
+    .brand:hover { text-decoration: none; }
+    .brand b { color: #8ea6ff; font-weight: 500; }
+    nav a { font-size: 14px; color: rgba(255,255,255,0.72); margin-left: 26px; }
+    nav a:hover { color: #ffffff; text-decoration: none; }
+
+    /* Hero */
+    .hero {
+      background:
+        radial-gradient(1200px 400px at 80% -10%, rgba(80,110,230,0.28), transparent 60%),
+        linear-gradient(180deg, var(--navy), #13233b);
+      color: #ffffff;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: "";
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.045) 1px, transparent 1px);
+      background-size: 32px 32px;
+      mask-image: linear-gradient(180deg, rgba(0,0,0,0.9), transparent 95%);
+      -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,0.9), transparent 95%);
+      pointer-events: none;
+    }
+    .hero .wrap {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 280px;
+      gap: 64px;
+      align-items: center;
+      padding-top: 88px;
+      padding-bottom: 96px;
+    }
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 13px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #8ea6ff;
+      margin: 0 0 18px;
+    }
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(40px, 6vw, 60px);
+      line-height: 1.05;
+      letter-spacing: -0.025em;
+      font-weight: 700;
+    }
+    .hero .lede {
+      margin: 22px 0 0;
+      max-width: 580px;
+      font-size: 19px;
+      line-height: 1.6;
+      color: rgba(255,255,255,0.78);
+    }
+    .hero .lede strong { color: #ffffff; font-weight: 600; }
+    .cta { margin-top: 34px; display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 9px;
+      height: 44px; padding: 0 18px;
+      border-radius: 8px;
+      font-size: 15px; font-weight: 500;
+      border: 1px solid rgba(255,255,255,0.18);
+      color: #ffffff;
+      background: rgba(255,255,255,0.04);
+      transition: background .15s ease, border-color .15s ease;
+    }
+    .btn:hover { text-decoration: none; background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.32); }
+    .btn.primary { background: #ffffff; color: var(--navy); border-color: #ffffff; }
+    .btn.primary:hover { background: #e8ecf8; }
+    .btn svg { width: 18px; height: 18px; fill: currentColor; }
+
+    .portrait { position: relative; }
+    .portrait img {
+      display: block;
+      width: 280px; height: 280px;
+      object-fit: cover;
+      border-radius: 20px;
+      box-shadow: 0 30px 60px -20px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,255,255,0.08);
+    }
+    .portrait::after {
+      content: "";
+      position: absolute;
+      inset: 14px -14px -14px 14px;
+      border: 1px solid rgba(142,166,255,0.35);
+      border-radius: 20px;
+      z-index: -1;
+    }
+
+    /* Facts strip */
+    .facts { border-bottom: 1px solid var(--line); background: var(--wash); }
+    .facts .wrap { display: grid; grid-template-columns: repeat(3, 1fr); }
+    .fact { padding: 26px 0; }
+    .fact + .fact { padding-left: 28px; border-left: 1px solid var(--line); }
+    .fact .k { font-family: var(--mono); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+    .fact .v { margin-top: 4px; color: var(--ink); font-weight: 600; font-size: 16px; }
+
+    /* Sections */
+    section.block { padding: 88px 0; }
+    section.block + section.block { border-top: 1px solid var(--line); }
+    .sec-head { display: grid; grid-template-columns: 240px 1fr; gap: 48px; }
+    .sec-label {
+      font-family: var(--mono); font-size: 13px; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--muted);
+      padding-top: 8px;
+    }
+    .sec-label span { color: var(--accent); margin-right: 8px; }
+    h2 { margin: 0 0 18px; color: var(--ink); font-size: 30px; line-height: 1.25; letter-spacing: -0.015em; font-weight: 650; }
+    h3 { margin: 0 0 8px; color: var(--ink); font-size: 17px; font-weight: 600; }
+    p { margin: 0 0 16px; }
+
+    .callout {
+      margin: 28px 0 0;
+      padding: 22px 24px;
+      border-left: 3px solid var(--accent);
+      background: var(--accent-soft);
+      border-radius: 0 10px 10px 0;
+      color: var(--ink);
+    }
+    .callout .q { font-family: var(--mono); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
+
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin-top: 36px; }
+    .card {
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--paper);
+      transition: border-color .15s ease, transform .15s ease;
+    }
+    .card:hover { border-color: color-mix(in srgb, var(--accent) 40%, var(--line)); transform: translateY(-2px); }
+    .card p { margin: 0; font-size: 15.5px; color: var(--muted); }
+    .card .idx { font-family: var(--mono); font-size: 12px; color: var(--accent); margin-bottom: 10px; display: block; }
+
+    .stack { margin-top: 36px; display: grid; gap: 16px; }
+    .stack-row { display: grid; grid-template-columns: 140px 1fr; gap: 20px; align-items: baseline; }
+    .stack-row .k { font-family: var(--mono); font-size: 13px; color: var(--muted); }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      font-family: var(--mono); font-size: 13px;
+      padding: 5px 11px; border-radius: 999px;
+      border: 1px solid var(--line); color: var(--ink); background: var(--wash);
+    }
+
+    .contact-list { list-style: none; margin: 24px 0 0; padding: 0; border-top: 1px solid var(--line); }
+    .contact-list li { border-bottom: 1px solid var(--line); }
+    .contact-list a {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 18px 4px; color: var(--ink); font-weight: 500;
+    }
+    .contact-list a:hover { text-decoration: none; color: var(--accent); }
+    .contact-list .meta { font-family: var(--mono); font-size: 14px; color: var(--muted); font-weight: 400; }
+    .contact-list a:hover .meta { color: var(--accent); }
+
+    footer { background: var(--navy); color: rgba(255,255,255,0.6); font-size: 14px; }
+    footer .wrap { display: flex; justify-content: space-between; align-items: center; height: 76px; gap: 16px; }
+    footer a { color: rgba(255,255,255,0.8); }
+    footer .mono { font-family: var(--mono); font-size: 13px; }
+
+    @media (max-width: 860px) {
+      .hero .wrap { grid-template-columns: 1fr; gap: 40px; padding-top: 56px; padding-bottom: 64px; }
+      .portrait { order: -1; }
+      .portrait img { width: 160px; height: 160px; border-radius: 16px; }
+      .portrait::after { display: none; }
+      .facts .wrap { grid-template-columns: 1fr; }
+      .fact + .fact { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); }
+      .fact { padding: 18px 0; }
+      section.block { padding: 64px 0; }
+      .sec-head { grid-template-columns: 1fr; gap: 10px; }
+      .grid { grid-template-columns: 1fr; }
+      .stack-row { grid-template-columns: 1fr; gap: 8px; }
+      nav a { margin-left: 16px; }
+      nav a.opt { display: none; }
+      footer .wrap { flex-direction: column; justify-content: center; height: auto; padding-top: 22px; padding-bottom: 22px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .card, .btn { transition: none; }
+      .card:hover { transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="Reza Ghanbari, home"><b>~/</b>r21gh</a>
+      <nav aria-label="Primary">
+        <a href="#about" class="opt">About</a>
+        <a href="#research">Research</a>
+        <a href="#engineering" class="opt">Engineering</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="name">
+      <div class="wrap">
+        <div>
+          <p class="eyebrow">Systems Security &middot; TU Delft</p>
+          <h1 id="name">Reza Ghanbari</h1>
+          <p class="lede">
+            <strong>PhD researcher at TU Delft</strong> and <strong>Lead Software Engineer</strong>.
+            I work on systems security, operating systems, and cloud-native
+            infrastructure, from Linux kernel internals and eBPF to production
+            Kubernetes platforms.
+          </p>
+          <div class="cta">
+            <a class="btn primary" href="#research">Read about my research</a>
+            <a class="btn" href="https://github.com/r21gh" rel="me noopener">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+              GitHub
+            </a>
+          </div>
+        </div>
+        <div class="portrait">
+          <img src="/assets/reza-ghanbari.jpg" width="280" height="280" alt="Portrait of Reza Ghanbari" fetchpriority="high">
+        </div>
+      </div>
+    </section>
+
+    <div class="facts">
+      <div class="wrap">
+        <div class="fact"><div class="k">Research</div><div class="v">PhD, Delft University of Technology</div></div>
+        <div class="fact"><div class="k">Industry</div><div class="v">Lead Software Engineer</div></div>
+        <div class="fact"><div class="k">Focus</div><div class="v">Runtime security, Linux, eBPF</div></div>
+      </div>
+    </div>
+
+    <section class="block" id="about" aria-labelledby="about-h">
+      <div class="wrap sec-head">
+        <div class="sec-label"><span>01</span>About</div>
+        <div>
+          <h2 id="about-h">Between research and production</h2>
+          <p>
+            I'm a PhD researcher at <a href="https://www.tudelft.nl/en/">Delft University of Technology</a>
+            and a Lead Software Engineer. My work sits at the boundary between
+            the operating system and the infrastructure built on top of it:
+            how systems are composed, how they fail, and how they are attacked.
+          </p>
+          <p>
+            I keep my academic and industry work closely connected. Research
+            gives me the time to study hard problems properly; engineering
+            keeps that research honest about what real systems look like under
+            load, under failure, and under attack. My aim in both is the
+            same: systems that are secure, reliable, and scalable.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="research" aria-labelledby="research-h">
+      <div class="wrap sec-head">
+        <div class="sec-label"><span>02</span>Research</div>
+        <div>
+          <h2 id="research-h">Runtime, baseline-free detection of malicious implants</h2>
+          <p>
+            Most integrity and compromise detection works by comparison: a
+            running system is checked against a known-good reference, such as
+            a golden image, a signed manifest, or a trusted snapshot. In
+            practice that reference is often missing, outdated, or itself
+            compromised, and an implant that lives below the level being
+            checked can stay invisible.
+          </p>
+          <p>
+            My doctoral research studies detection without that reference:
+            identifying implants on a live system from its own runtime
+            behavior and internal consistency. Much of this work relies on
+            kernel-level visibility through eBPF.
+          </p>
+          <div class="callout">
+            <div class="q">Central question</div>
+            How much can a running system reveal about its own compromise when
+            there is no trustworthy picture of what it should look like?
+          </div>
+          <div class="grid">
+            <div class="card">
+              <span class="idx">/01</span>
+              <h3>Runtime security</h3>
+              <p>Detecting compromise while the system is running, not only during offline forensics.</p>
+            </div>
+            <div class="card">
+              <span class="idx">/02</span>
+              <h3>OS integrity</h3>
+              <p>Kernel-level implants and the consistency properties they are forced to break.</p>
+            </div>
+            <div class="card">
+              <span class="idx">/03</span>
+              <h3>Kernel instrumentation</h3>
+              <p>eBPF as a safe, low-overhead way to observe the kernel from the inside.</p>
+            </div>
+            <div class="card">
+              <span class="idx">/04</span>
+              <h3>Cloud-native security</h3>
+              <p>Bringing kernel-level detection to containerized, Kubernetes-based environments.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="engineering" aria-labelledby="eng-h">
+      <div class="wrap sec-head">
+        <div class="sec-label"><span>03</span>Engineering</div>
+        <div>
+          <h2 id="eng-h">Secure, reliable systems at scale</h2>
+          <p>
+            In industry I lead engineering work on distributed systems and
+            cloud-native infrastructure. That means designing and hardening
+            Kubernetes platforms, building services that stay correct under
+            failure, and writing the low-level tooling that makes them
+            observable. I mostly work in Go and Python, and use C and Rust
+            close to the kernel.
+          </p>
+          <div class="stack">
+            <div class="stack-row">
+              <div class="k">Languages</div>
+              <div class="chips"><span class="chip">Go</span><span class="chip">Python</span><span class="chip">C</span><span class="chip">Rust</span></div>
+            </div>
+            <div class="stack-row">
+              <div class="k">Systems</div>
+              <div class="chips"><span class="chip">Linux kernel</span><span class="chip">eBPF</span><span class="chip">Distributed systems</span></div>
+            </div>
+            <div class="stack-row">
+              <div class="k">Infrastructure</div>
+              <div class="chips"><span class="chip">Kubernetes</span><span class="chip">Terraform</span><span class="chip">Observability</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="contact" aria-labelledby="contact-h">
+      <div class="wrap sec-head">
+        <div class="sec-label"><span>04</span>Contact</div>
+        <div>
+          <h2 id="contact-h">Get in touch</h2>
+          <p>I'm happy to hear about research collaborations, systems security problems, and interesting engineering work.</p>
+          <ul class="contact-list">
+            <li><a href="https://github.com/r21gh" rel="me noopener">GitHub <span class="meta">github.com/r21gh &rarr;</span></a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>&copy; <span id="year">2026</span> Reza Ghanbari</span>
+      <span class="mono">Systems security · TU Delft</span>
+    </div>
+  </footer>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
